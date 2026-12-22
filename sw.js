@@ -1,4 +1,4 @@
-var CACHE = "roster-4669ac94", ASSETS = ["/", "/tr/", "/de/", "/es/", "/fr/", "/pt/", "/app.js?v=4669ac94", "/engine.js?v=4669ac94", "/app.css?v=4669ac94", "/icons/icon-192.png"];
+var CACHE = "roster-5c3cb740", ASSETS = ["/", "/tr/", "/de/", "/es/", "/fr/", "/pt/", "/app.js?v=5c3cb740", "/engine.js?v=5c3cb740", "/license.js?v=5c3cb740", "/app.css?v=5c3cb740", "/icons/icon-192.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
 });

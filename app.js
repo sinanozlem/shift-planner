@@ -12,6 +12,8 @@
     return { lang: C.locale, own: false, ym: m.getFullYear() + "-" + pad(m.getMonth() + 1), names: names.join("\n"), shifts: C.preset.shifts.map(function (s) { return s.slice(); }),
       rules: { rest: C.preset.rest, consec: C.preset.consec, week: C.preset.week }, months: {} };
   }
+  // Hazır örnek isimler ("Kişi 1"...) kişi sınırına takılmaz, ziyaretçi dolu listeyi görebilir
+  function sample() { return st.names === fresh().names; }
   function load() {
     try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.months && s.shifts && s.rules && (s.own || s.lang === C.locale)) return s; } catch (e) { /* bozuk kayıt */ }
     return fresh();
@@ -58,6 +60,7 @@
   function generate() {
     var cfg = config(), err = problem(cfg), M = mo(), cs = codes();
     if (err) { say(err, "bad"); return; }
+    if (Pro.locked(sample() ? 0 : cfg.people.length, $("pro"))) { $("pro").scrollIntoView({ block: "nearest" }); return; }
     var r = Roster.solve(cfg, seed), c = Roster.check(cfg, r.grid);
     M.plan = {}; M.bal = {}; M.tg = {}; M.sig = sig();
     cfg.people.forEach(function (p, i) {
@@ -269,6 +272,7 @@
   document.querySelector(".gridbox").addEventListener("scroll", hideMenu);
   window.addEventListener("scroll", hideMenu, { passive: true });
   $("lang").addEventListener("change", function () { location.href = this.value; });
+  Pro.onChange(function () { if (!Pro.locked(sample() ? 0 : people().length, $("pro"))) generate(); });
   fill();
 
   var ask; window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ask = e; $("install").hidden = false; });
